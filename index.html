@@ -3,12 +3,39 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Static Roll</title>
+    <meta name="theme-color" content="#fff8ed">
+    <title>Крути колесо!</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./wheel.js" defer></script>
   </head>
   <body>
-    <main>
-      <h1>Static Roll</h1>
-      <p>Тестовая страница для проверки GitHub Pages.</p>
-    </main>
+    <div class="page">
+      <main class="lottery" aria-labelledby="page-title">
+        <div class="intro">
+          <h1 id="page-title">Крути <em>колесо!</em></h1>
+          <p>Нажми кнопку и дождись остановки. Стрелка покажет, что выпало.</p>
+        </div>
+
+        <div class="wheel-stage">
+          <div class="wheel-frame">
+            <div id="wheel">
+              <div class="sector sector--right" data-option>
+                <img src="./a.webp" width="512" height="512" alt="Я не тупая...">
+              </div>
+              <div class="sector sector--left" data-option>
+                <img src="./b.webp" width="512" height="512" alt="Я тупая...">
+              </div>
+            </div>
+            <span class="wheel-hub" aria-hidden="true"></span>
+            <span class="wheel-pointer" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="spin-button" type="button">Крутить колесо</button>
+          <p id="result" role="status">Пока ничего не выпало</p>
+        </div>
+      </main>
+    </div>
   </body>
 </html>
